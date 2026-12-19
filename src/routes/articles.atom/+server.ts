@@ -1,13 +1,13 @@
-import { getDirectusInstance } from "$lib/js/directus";
+import { getDirectusInstance } from "#lib/js/directus";
 import { readItems } from "@directus/sdk";
-import { formatNames } from "$lib/js/util/text";
+import { formatNames } from "#lib/js/util/text";
 import { render } from "svelte/server";
 // @ts-ignore - Svelte component import
 import Renderer from "../(vanlig)/a/[slug]/renderer.svelte";
 import type { ArticleLoaded } from "../(vanlig)/a/[slug]/types";
+import type { RequestHandler } from "./$types";
 
-/** @type {import('./$types').RequestHandler} */
-export async function GET({ url }) {
+export const GET: RequestHandler = async ({ url }) => {
   const client = getDirectusInstance(null);
 
   const articles = await client.request(
@@ -61,7 +61,8 @@ export async function GET({ url }) {
 
   const content = articles
     .map((article) => {
-      const authorNames = article?.authors?.map((author) => author?.art_authors_id?.name).filter(Boolean) || [];
+      const authorNames: string[] =
+        article?.authors?.map((author: any) => author?.art_authors_id?.name).filter(Boolean) || [];
       const formattedAuthors = formatNames(authorNames) || metadata.webmaster;
       const { body } = render(Renderer, { props: { article: article as ArticleLoaded } });
       const xmlCompliantBody = makeXmlCompliant(body);

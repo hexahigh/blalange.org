@@ -1,5 +1,5 @@
 import { Howl, Howler } from "howler/dist/howler.core.min.js";
-import kosinus from "$lib/audio/kosinus.mp3";
+import kosinus from "#lib/audio/kosinus.mp3";
 
 
 export function initEgg() {

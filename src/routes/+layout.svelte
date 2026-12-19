@@ -1,22 +1,22 @@
 <script lang="ts">
-  import { dev } from "$app/environment";
+  import { dev } from "$app/env";
   import "../app.css";
-  import "$lib/css/fonts.css";
+  import "#lib/css/fonts.css";
   import { onMount } from "svelte";
 
-  import { startAnalyticsMonitoring } from "$lib/js/analytics";
-  import { init as initAnalytics2 } from "$lib/js/analytics2";
-  import { initialize as initializeDev, checkForDevMode } from "$lib/js/dev";
-  import { loadConfig, config } from "$lib/js/config";
-  import { initEgg } from "$lib/js/egg.js";
-  import { init as initEruda } from "$lib/js/eruda";
+  import { startAnalyticsMonitoring } from "#lib/js/analytics";
+  import { init as initAnalytics2 } from "#lib/js/analytics2";
+  import { initialize as initializeDev, checkForDevMode } from "#lib/js/dev";
+  import { loadConfig, config } from "#lib/js/config";
+  import { initEgg } from "#lib/js/egg.js";
+  import { init as initEruda } from "#lib/js/eruda";
   import { addAPIProvider, loadIcons } from "iconify-icon";
-  import { refreshToken } from "$lib/js/directus";
+  import { refreshToken } from "#lib/js/directus";
   import FingerprintJS from "@fingerprintjs/fingerprintjs";
   import { load as loadBotD } from "@fingerprintjs/botd";
-  import { fingerprint as fingerprintStore, botd as botdStore } from "$lib/stores/info";
-  import Pre from "$lib/components/util/pre.svelte";
-  import "$lib/js/polyfills/main";
+  import { fingerprint as fingerprintStore, botd as botdStore } from "#lib/stores/info";
+  import Pre from "#lib/components/util/pre.svelte";
+  import "#lib/js/polyfills/main";
 
   interface Props {
     children?: import("svelte").Snippet;

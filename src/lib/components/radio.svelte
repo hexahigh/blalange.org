@@ -5,8 +5,8 @@
   import { PauseOutline, PlayOutline } from "flowbite-svelte-icons";
   import { onMount } from "svelte";
   import { Howl, Howler } from "howler/dist/howler.core.min.js";
-  import { dev } from "$app/environment";
-  import vinylSvg from "$lib/svg/vinyl.svg";
+  import { dev } from "$app/env";
+  import vinylSvg from "#lib/svg/vinyl.svg";
 
   const enableImage = false;
   const stream = "https://radio.blalange.org/stream";

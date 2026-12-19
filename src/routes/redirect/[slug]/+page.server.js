@@ -1,12 +1,14 @@
-/** @type {import('./$types').PageLoad} */
+/** @type {import('./$types').PageServerLoad} */
 
 export function load({ params, url }) {
 
-    const imageModules = import.meta.glob(
-        "$lib/img/redirect-bg/compressed/*.{avif,gif,heif,jpeg,jpg,png,tiff,webp}",
-        {
-          eager: true,
-        }
+    const imageModules = /** @type {Record<string, { default: string }>} */ (
+        import.meta.glob(
+          "../../../lib/img/redirect-bg/compressed/*.{avif,gif,heif,jpeg,jpg,png,tiff,webp}",
+          {
+            eager: true,
+          }
+        )
       );
     
       const images = Object.values(imageModules).map((module) => module.default);

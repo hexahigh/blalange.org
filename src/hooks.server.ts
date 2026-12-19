@@ -1,7 +1,8 @@
-import { addCORS } from '$lib/js/handles';
+import { addCORS } from '#lib/js/handles';
 import { sequence } from '@sveltejs/kit/hooks'
+import type { Handle, HandleServerError } from '@sveltejs/kit/hooks';
 
-const handle1: import('@sveltejs/kit').Handle = async ({ event, resolve }) => {
+const handle1: Handle = async ({ event, resolve }) => {
   const { url, request } = event;
   const { pathname } = url;
 
@@ -27,8 +28,7 @@ const handle1: import('@sveltejs/kit').Handle = async ({ event, resolve }) => {
   return response
 };
 
-/** @type {import('@sveltejs/kit').HandleServerError} */
-export const handleError = async ({ event, error }) => {
+export const handleError: HandleServerError = async ({ event, error }) => {
   console.error(error);
   const err = error as Error;
   const stacktrace = err.stack || 'Stack trace unavailable';

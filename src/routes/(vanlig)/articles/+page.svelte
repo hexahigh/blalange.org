@@ -2,11 +2,10 @@
   import "iconify-icon";
   import { MetaTags } from "svelte-meta-tags";
   import { onMount } from "svelte";
-  import { page } from "$app/stores";
   import { goto } from "$app/navigation";
-  import { browser } from "$app/environment";
+  import { browser } from "$app/env";
 
-  import { getImageUrl } from "$root/src/lib/js/directus";
+  import { getImageUrl } from "#lib/js/directus";
   import ArticleCard from "./card.svelte";
   import { searchAPI, calculatePagination } from "./common";
 
@@ -62,7 +61,7 @@
     if (searchOptions.showArchived) params.set("showArchived", "true");
 
     const newPath = `/articles${params.toString() ? `?${params.toString()}` : ""}`;
-    goto(newPath, { replaceState: true, noScroll: true, keepFocus: true });
+    goto(newPath, { replace: true, reset: false });
   }
 
   // Load articles for a specific page

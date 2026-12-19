@@ -1,12 +1,12 @@
 <script>
   import { onMount, onDestroy } from "svelte";
   import { Dropdown, DropdownItem, DropdownHeader, Avatar } from "flowbite-svelte";
-  import { page } from "$app/stores";
-  import { config, defaultConfig, editKey } from "$lib/js/config.ts";
-  import { toRedirect } from "$lib/js/redirect";
+  import { page } from "$app/state";
+  import { config, defaultConfig, editKey } from "#lib/js/config.ts";
+  import { toRedirect } from "#lib/js/redirect";
   import "iconify-icon";
-  import logo from "$lib/img/logo_no-bg.svg";
-  import { canRefresh, getDirectusInstance, getImageUrl, isLoggedIn } from "$lib/js/directus";
+  import logo from "#lib/img/logo_no-bg.svg";
+  import { canRefresh, getDirectusInstance, getImageUrl, isLoggedIn } from "#lib/js/directus";
   import { readMe } from "@directus/sdk";
   import { twMerge } from "tailwind-merge";
   let { class: classString } = $props();
@@ -71,7 +71,7 @@
     await getStuff();
   });
 
-  let path = $derived($page.url.pathname);
+  let path = $derived(page.url.pathname);
 
   const links = [
     { href: "/", label: "Hjem" },

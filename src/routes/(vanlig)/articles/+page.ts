@@ -1,6 +1,7 @@
 import { searchAPI } from "./common";
+import type { PageLoad } from "./$types";
 
-export async function load({ params, url, fetch }) {
+export const load: PageLoad = async ({ url }) => {
   const urlParams = url.searchParams;
   const fakeError = urlParams.get("fe");
   
@@ -11,7 +12,7 @@ export async function load({ params, url, fetch }) {
   const showDrafts = urlParams.get("showDrafts") === "true";
   const showArchived = urlParams.get("showArchived") === "true";
 
-  let articles = [];
+  let articles: any[] = [];
   let totalCount = 0;
   let errorOccurred = false;
   let errorMessage = "";
@@ -64,7 +65,7 @@ export async function load({ params, url, fetch }) {
   } catch (error) {
     console.error(error);
     errorOccurred = true;
-    errorMessage = error.message;
+    errorMessage = error instanceof Error ? error.message : String(error);
   }
 
   return { 

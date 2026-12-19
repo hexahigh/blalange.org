@@ -2,6 +2,7 @@ import { toRedirect } from "./redirect";
 import Fuse from "fuse.js";
 import { words as badWords } from "./badwords";
 import DOMPurify from "dompurify";
+import type { Config as DOMPurifyConfig } from "dompurify";
 import { marked } from "marked";
 
 let options = {
@@ -32,7 +33,7 @@ let options = {
     DOMPurifySettings: {
       FORBID_TAGS: ["img", "svg", "video", "iframe", "script", "embed"],
       FORBID_ATTR: ["autoplay"],
-    } as DOMPurify.Config
+    } satisfies DOMPurifyConfig
   },
 };
 
@@ -195,7 +196,7 @@ async function cleanHtml(text: string): Promise<string> {
       text = text.replace(regexes, options.cleanHtml.replacementString);
     }
   } else {
-    text = DOMPurify.sanitize(text, options.cleanHtml.DOMPurifySettings) as string;
+    text = DOMPurify.sanitize(text, options.cleanHtml.DOMPurifySettings) as unknown as string;
   }
 
   return text;

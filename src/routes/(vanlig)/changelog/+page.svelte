@@ -1,6 +1,6 @@
 <script lang="ts">
-  import Metatags from "$lib/components/metatags.svelte";
-  import ChangelogFile from "$root/CHANGELOG.md?raw";
+  import Metatags from "#lib/components/metatags.svelte";
+  import ChangelogFile from "../../../../CHANGELOG.md?raw";
   import remarkParse from "remark-parse";
   import remarkRehype from "remark-rehype";
   import remarkGfm from "remark-gfm";

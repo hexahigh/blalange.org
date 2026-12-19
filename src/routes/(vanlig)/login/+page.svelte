@@ -2,9 +2,9 @@
   import { createBubbler, preventDefault } from "svelte/legacy";
 
   const bubble = createBubbler();
-  import logoSvg from "$lib/img/favicon.svg";
-  import Metatags from "$lib/components/metatags.svelte";
-  import { getDirectusInstance, isLoggedIn } from "$lib/js/directus";
+  import logoSvg from "#lib/img/favicon.svg";
+  import Metatags from "#lib/components/metatags.svelte";
+  import { getDirectusInstance, isLoggedIn } from "#lib/js/directus";
   import { passwordRequest, readMe } from "@directus/sdk";
 
   const client = getDirectusInstance();

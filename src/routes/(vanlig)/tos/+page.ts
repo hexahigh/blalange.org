@@ -5,7 +5,7 @@ import rehypeStringify from "rehype-stringify";
 import rehypeSlug from "rehype-slug";
 import { unified } from "unified";
 
-import tosNO from "$lib/md/tos_no.md?raw";
+import tosNO from "#lib/md/tos_no.md?raw";
 
 export async function load() {
   const mdStuff = unified().use(remarkParse).use(remarkRehype).use(remarkGfm).use(rehypeStringify).use(rehypeSlug);

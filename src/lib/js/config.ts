@@ -1,5 +1,4 @@
 import { writable } from "svelte/store";
-import { thumbs } from "@dicebear/collection";
 
 interface Config {
   devMode: boolean;
@@ -144,7 +143,7 @@ export function resetToDefaults(noSave = false) {
 export function editKey(key: string, value: any) {
   config.update((config) => {
     const keys = key.split('.');
-    let currentLevel = config;
+    let currentLevel: Record<string, any> = config as Record<string, any>;
 
     for (let i = 0; i < keys.length; i++) {
       const currentKey = keys[i];

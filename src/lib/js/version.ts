@@ -1,4 +1,4 @@
-import version from "$lib/json/version.json";
+import version from "#lib/json/version.json";
 
 export type Version = {
   id: string;

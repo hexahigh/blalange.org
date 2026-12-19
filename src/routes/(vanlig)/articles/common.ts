@@ -1,4 +1,4 @@
-import { config } from "$lib/js/config";
+import { config } from "#lib/js/config";
 import { get } from "svelte/store";
 
 type SearchAPIOptions = {

@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { setTheme } from "$root/src/lib/stores/theme";
+  import { setTheme } from "#lib/stores/theme";
   import { onMount } from "svelte";
   import { twMerge } from "tailwind-merge";
 

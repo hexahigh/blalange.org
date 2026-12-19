@@ -1,5 +1,18 @@
 import axios from "axios";
 
+/**
+ * @typedef {Object} HttpingResponse
+ * @property {any} url
+ * @property {any} headers
+ * @property {number} started
+ * @property {number} finished
+ * @property {number} timeTaken
+ * @property {boolean} success
+ * @property {number} statuscode
+ * @property {unknown} error
+ */
+
+/** @type {import('./$types').RequestHandler} */
 export async function POST({ request }) {
 
     const headers = new Headers();
@@ -13,6 +26,7 @@ export async function POST({ request }) {
     let body = await request.json();
     let url = body.url;
 
+    /** @type {HttpingResponse} */
     let jsonResponse = {
         url: url,
         headers: {},
@@ -43,7 +57,8 @@ export async function POST({ request }) {
 
 }
 
-export async function OPTIONS({ request }) {
+/** @type {import('./$types').RequestHandler} */
+export async function OPTIONS() {
     const headers = new Headers();
     headers.set('Access-Control-Allow-Origin', '*');
     headers.set('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');

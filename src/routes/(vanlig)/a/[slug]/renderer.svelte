@@ -29,7 +29,7 @@
   import rehypeHighlight from "rehype-highlight";
   import rehypeSlug from "rehype-slug";
   import { unified } from "unified";
-  import { getImageUrl } from "$root/src/lib/js/directus";
+  import { getImageUrl } from "#lib/js/directus";
 
   import type { ArticleLoaded } from "./types";
 

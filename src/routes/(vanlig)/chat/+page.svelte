@@ -1,15 +1,15 @@
 <script lang="ts">
   import { onMount, onDestroy, tick } from "svelte";
-  import { config, defaultConfig } from "$lib/js/config";
-  import { createAvatar, type Result as DicebearResult } from "@dicebear/core";
-  import { thumbs } from "@dicebear/collection";
+  import { config, defaultConfig } from "#lib/js/config";
+  import { Avatar, Style, type StyleDefinition } from "@dicebear/core";
+  import thumbs from "@dicebear/styles/thumbs.json" with { type: "json" };
   import { Tooltip } from "flowbite-svelte";
-  import Metatags from "$lib/components/metatags.svelte";
+  import Metatags from "#lib/components/metatags.svelte";
   import "iconify-icon";
 
-  import { verifyMessage, verifyName, processMessageText } from "$lib/js/chat";
+  import { verifyMessage, verifyName, processMessageText } from "#lib/js/chat";
 
-  import { getDirectusInstance, isLoggedIn, storage, getImageUrl, currentUser } from "$lib/js/directus";
+  import { getDirectusInstance, isLoggedIn, storage, getImageUrl, currentUser } from "#lib/js/directus";
   import { readItems, readItem, createItem, authentication, realtime, createDirectus } from "@directus/sdk";
 
   function formatDate(time) {
@@ -36,7 +36,7 @@
   // Options
   let options = {
     pageSize: 25,
-    avatarPack: thumbs,
+    avatarPack: new Style<StyleDefinition>(thumbs),
   };
 
   let devMode: boolean;
@@ -48,7 +48,7 @@
     devMode = value.devMode;
   });
 
-  let avatarCache = [];
+  let avatarCache: Record<string, Avatar> = {};
   let userExtraCache = [];
 
   // Fetch comments when the component mounts and whenever the `id` prop changes
@@ -174,7 +174,7 @@
         // If the avatar is empty, fall back to the generated avatar
         if (!processedMessages[i].avatar || !messages[i].user.avatar) {
           let startTime = performance.now();
-          processedMessages[i].avatar = genAvatar(options.avatarPack, messages[i].name).toDataUriSync();
+          processedMessages[i].avatar = genAvatar(options.avatarPack, messages[i].name).toDataUri();
           stageTimes.genAvatar += performance.now() - startTime;
         }
 
@@ -255,11 +255,11 @@
     }
   }
 
-  function genAvatar(type: any, seed: string): DicebearResult {
+  function genAvatar(type: Style, seed: string): Avatar {
     if (avatarCache[seed]) {
       return avatarCache[seed];
     } else {
-      return (avatarCache[seed] = createAvatar(type, { seed: seed }));
+      return (avatarCache[seed] = new Avatar(type, { seed: seed }));
     }
   }
 </script>

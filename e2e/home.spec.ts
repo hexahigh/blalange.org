@@ -15,5 +15,5 @@ test("correct header links", async ({ page }) => {
 test("root is 200", async ({ page }) => {
 
   const response = await page.goto("/");
-  expect(response.status()).toBe(200);
+  expect(response?.status()).toBe(200);
 })

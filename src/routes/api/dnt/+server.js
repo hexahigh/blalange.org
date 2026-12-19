@@ -12,5 +12,5 @@ export async function GET({ request }) {
     headers.set('Access-Control-Allow-Origin', '*');
     headers.set('Access-Control-Allow-Methods', 'GET, OPTIONS');
 
-    return new Response(dnt, { headers });
+    return new Response(String(dnt), { headers });
 }

@@ -1,4 +1,4 @@
-import { config } from "$lib/js/config";
+import { config } from "#lib/js/config";
 import type { Eruda } from "eruda"
 
 export async function init() {

@@ -1,11 +1,13 @@
-import { bench, describe, beforeAll } from "vitest";
+import { describe, test } from "vitest";
 import { LoremIpsum } from "lorem-ipsum";
-import { processMessageText } from "$root/src/lib/js/chat";
+import { processMessageText } from "#lib/js/chat";
 
 describe("chat", () => {
-  const lorem = new LoremIpsum()
+  const lorem = new LoremIpsum();
 
-  bench("sequential processing", async () => {
+  test("sequential processing", async ({ bench }) => {
+    await bench("sequential processing", async () => {
       await processMessageText(lorem.generateWords(10));
+    }).run();
   });
 });

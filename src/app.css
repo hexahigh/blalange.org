@@ -18,8 +18,7 @@
   [data-theme=coffee], [data-theme=coffee] *,
   [data-theme=dim], [data-theme=dim] *,
   [data-theme=sunset], [data-theme=sunset] *,
-  [data-theme=abyss], [data-theme=abyss] *,
-  :global(.dark), :global(.dark) *
+  [data-theme=abyss], [data-theme=abyss] *
 ));
 
 @import "./lib/css/themes.css";

@@ -1,4 +1,4 @@
-import type { Handle } from "@sveltejs/kit";
+import type { Handle } from "@sveltejs/kit/hooks";
 
 const addCORS: Handle = async ({ event, resolve }) => {
   const response = await resolve(event);

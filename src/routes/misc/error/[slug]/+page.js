@@ -1,8 +1,7 @@
-/** @type {import('./$types').RequestHandler} */
-
 import { error } from '@sveltejs/kit';
 
-export async function load({ request, params }) {
+/** @type {import('./$types').PageLoad} */
+export async function load({ params }) {
 
-    error(params.slug, 'Error test');
+    error(Number(params.slug), 'Error test');
 }

@@ -1,7 +1,7 @@
 <script lang="ts">
-  import { latestVersion, commitHash, buildDate } from "$lib/js/version";
+  import { latestVersion, commitHash, buildDate } from "#lib/js/version";
   import { Tooltip } from "flowbite-svelte";
-  import logo from "$lib/img/logo_no-bg.svg";
+  import logo from "#lib/img/logo_no-bg.svg";
 </script>
 
 <footer class="w-full">

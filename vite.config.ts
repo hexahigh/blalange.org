@@ -1,7 +1,9 @@
 import { sveltekit } from "@sveltejs/kit/vite";
+import adapter from "@sveltejs/adapter-cloudflare";
+import { vitePreprocess } from "@sveltejs/vite-plugin-svelte";
 import tailwindcss from "@tailwindcss/vite"
 import { enhancedImages } from '@sveltejs/enhanced-img';
-import { defineConfig } from "vite";
+import { defineConfig } from "vitest/config";
 
 import * as child from "node:child_process";
 
@@ -15,7 +17,29 @@ try {
 }
 
 export default defineConfig({
-  plugins: [enhancedImages(), tailwindcss(), sveltekit()],
+  plugins: [
+    enhancedImages(),
+    tailwindcss(),
+    sveltekit({
+      preprocess: vitePreprocess(),
+      adapter: adapter(),
+      files: {
+        serviceWorker: "src/service-worker.js",
+      },
+      serviceWorker: {
+        register: false,
+      },
+      csp: {
+        mode: "auto",
+        reportOnly: {
+          "report-to": [
+            "/api/csp-report",
+            "https://blalange.org/api/csp-report",
+          ],
+        },
+      },
+    }),
+  ],
   define: {
     "process.env.NODE_ENV": process.env.NODE_ENV === "production" ? '"production"' : '"development"',
 

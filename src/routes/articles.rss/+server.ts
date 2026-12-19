@@ -1,10 +1,9 @@
-import { defaultConfig } from "$lib/js/config";
-import { getDirectusInstance } from "$lib/js/directus";
+import { getDirectusInstance } from "#lib/js/directus";
 import { readItems } from "@directus/sdk";
-import { formatNames } from "$lib/js/util/text";
+import { formatNames } from "#lib/js/util/text";
+import type { RequestHandler } from "./$types";
 
-/** @type {import('./$types').RequestHandler} */
-export async function GET({ url }) {
+export const GET: RequestHandler = async ({ url }) => {
   const client = getDirectusInstance(null);
 
   const articles = await client.request(
@@ -20,7 +19,7 @@ export async function GET({ url }) {
     webmaster: "simon@blalange.org",
     link: `${url.origin}/articles`,
     lastBuildDate: formatDateForRSS(new Date()),
-    pubDate: formatDateForRSS(articles[0].date),
+    pubDate: formatDateForRSS(articles[0]?.date),
   };
 
   const header = `<?xml version="1.0" encoding="UTF-8" ?>
@@ -48,7 +47,8 @@ export async function GET({ url }) {
 
   const content = articles
     .map((article) => {
-      const authorNames = article?.authors?.map(author => author?.art_authors_id?.name).filter(Boolean) || [];
+      const authorNames: string[] =
+        article?.authors?.map((author: any) => author?.art_authors_id?.name).filter(Boolean) || [];
       const formattedAuthors = formatNames(authorNames) || metadata.webmaster;
       return `
             <item>
@@ -71,11 +71,11 @@ export async function GET({ url }) {
 }
 
 // Pain
-function formatDateForRSS(date) {
+function formatDateForRSS(date: string | number | Date | null | undefined) {
   const days = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
   const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
-  const d = new Date(date);
+  const d = new Date(date ?? Date.now());
   const day = days[d.getUTCDay()];
   const dateOfMonth = d.getUTCDate();
   const month = months[d.getUTCMonth()];

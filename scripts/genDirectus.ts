@@ -2,18 +2,32 @@
 
 import fs from "fs";
 import path from "path";
-import openapiTS, { astToString, OpenAPI3 } from "openapi-typescript";
+import { registerHooks } from "node:module";
+import type { OpenAPI3 } from "openapi-typescript";
 import {
   createDirectus,
   rest,
   staticToken,
   readOpenApiSpec,
-  OpenApiSpecOutput,
-  DirectusClient,
-  RestClient,
-  StaticTokenClient,
+  type OpenApiSpecOutput,
+  type DirectusClient,
+  type RestClient,
+  type StaticTokenClient,
 } from "@directus/sdk";
 import { Command } from "commander";
+
+// openapi-typescript@7 uses the JavaScript-based TypeScript 5.x compiler API,
+// which is not part of TypeScript 7. Resolve its "typescript" import to the
+// typescript5 alias used only by this script.
+const typescript5Url = import.meta.resolve("typescript5");
+registerHooks({
+  resolve(specifier, context, nextResolve) {
+    if (specifier === "typescript" && context.parentURL?.includes("/openapi-typescript/")) {
+      return { url: typescript5Url, shortCircuit: true };
+    }
+    return nextResolve(specifier, context);
+  },
+});
 
 interface OpenAPISpec {
   components?: {
@@ -59,6 +73,7 @@ async function downloadSpec(apiUrl: string, apiKey?: string): Promise<OpenApiSpe
 }
 
 async function main() {
+  const { default: openapiTS, astToString } = await import("openapi-typescript");
   const program = new Command();
   program
     .option("--download", "Download OpenAPI spec from Directus")

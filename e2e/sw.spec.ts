@@ -26,7 +26,7 @@ test("service worker install caching", async ({ baseURL, page }) => {
   expect(swURL).toBe(`${baseURL}/service-worker.js`);
 
   const cacheContents = await page.evaluate(async () => {
-    const cacheState = {};
+    const cacheState: Record<string, string[]> = {};
     for (const cacheName of await caches.keys()) {
       const cache = await caches.open(cacheName);
       const reqs = await cache.keys();

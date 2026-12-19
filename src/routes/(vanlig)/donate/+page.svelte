@@ -1,7 +1,7 @@
 <script lang="ts">
-  import Metatags from "$root/src/lib/components/metatags.svelte";
-  import Stripe from "$lib/components/svg/stripe.svelte";
-  import Vipps from "$root/src/lib/components/svg/vipps.svelte";
+  import Metatags from "#lib/components/metatags.svelte";
+  import Stripe from "#lib/components/svg/stripe.svelte";
+  import Vipps from "#lib/components/svg/vipps.svelte";
 </script>
 
 <Metatags title="Støtt Blålange" description="Doner til Blålange" />

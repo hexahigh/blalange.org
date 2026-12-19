@@ -1,13 +1,23 @@
 import { createDirectus, rest, authentication, realtime, readMe } from "@directus/sdk";
+import type {
+  AuthenticationClient,
+  AuthenticationData,
+  AuthenticationStorage,
+  ClientOptions,
+  DirectusClient,
+  FetchInterface,
+  RestClient,
+} from "@directus/sdk";
 import { defaultConfig, config } from "./config";
 import type { SchemaFiles } from "./types/directus-all";
 
-class LocalStorage {
+class LocalStorage implements AuthenticationStorage {
   get() {
-    if (typeof window === "undefined") return;
-    return JSON.parse(localStorage.getItem("directus-data"));
+    if (typeof window === "undefined") return null;
+    const data = localStorage.getItem("directus-data");
+    return data ? JSON.parse(data) : null;
   }
-  set(data) {
+  set(data: AuthenticationData | null) {
     if (typeof window === "undefined") return;
     localStorage.setItem("directus-data", JSON.stringify(data));
   }
@@ -22,9 +32,11 @@ const storage = new LocalStorage();
  * @param {Function} fetch - The fetch function to use for network requests.
  * @return {Object} The Directus instance.
  */
-function getDirectusInstance(fetch?) {
-  const options = fetch ? { globals: { fetch } } : {};
-  const directus = createDirectus(defaultConfig.directusEndpoint, options)
+function getDirectusInstance(
+  fetch?: FetchInterface | null
+): DirectusClient<any> & AuthenticationClient<any> & RestClient<any> {
+  const options: ClientOptions = fetch ? { globals: { fetch } } : {};
+  const directus = createDirectus<any>(defaultConfig.directusEndpoint, options)
     .with(authentication("json", { storage }))
     .with(rest());
   return directus;
@@ -37,9 +49,13 @@ function getDirectusInstance(fetch?) {
  * @param {Function} fetch - The fetch function to use for network requests.
  * @return {Object} The Directus instance.
  */
-function getDirectusInstanceAuth(fetch?) {
-  const options = fetch ? { globals: { fetch } } : {};
-  const directus = createDirectus(defaultConfig.directusEndpoint, options).with(authentication("json", { storage }));
+function getDirectusInstanceAuth(
+  fetch?: FetchInterface | null
+): DirectusClient<any> & AuthenticationClient<any> {
+  const options: ClientOptions = fetch ? { globals: { fetch } } : {};
+  const directus = createDirectus<any>(defaultConfig.directusEndpoint, options).with(
+    authentication("json", { storage })
+  );
   return directus;
 }
 
@@ -51,9 +67,11 @@ function getDirectusInstanceAuth(fetch?) {
  * @param {Function} fetch - The fetch function to use for network requests.
  * @return {Object} The Directus instance.
  */
-function getDirectusInstanceRest(fetch?) {
-  const options = fetch ? { globals: { fetch } } : {};
-  const directus = createDirectus(defaultConfig.directusEndpoint, options).with(rest());
+function getDirectusInstanceRest(
+  fetch?: FetchInterface | null
+): DirectusClient<any> & RestClient<any> {
+  const options: ClientOptions = fetch ? { globals: { fetch } } : {};
+  const directus = createDirectus<any>(defaultConfig.directusEndpoint, options).with(rest());
   return directus;
 }
 
@@ -67,6 +85,8 @@ function isLoggedIn() {
   if (data.access_token && data.expires_at > Date.now()) {
     return true;
   }
+
+  return false;
 }
 
 // Assumes that the refresh token is valid
@@ -115,8 +135,8 @@ type getImageUrlOptions = {
  * @param options See https://docs.directus.io/reference/files.html#custom-transformations for a list of options and their values
  * @returns
  */
-function getImageUrl(assetId: string, options: getImageUrlOptions = {}): string {
-  if (!assetId) return;
+function getImageUrl(assetId: string | null | undefined, options: getImageUrlOptions = {}): string {
+  if (!assetId) return "";
 
   let url = `${defaultConfig.directusEndpoint}/assets/${assetId}`;
 

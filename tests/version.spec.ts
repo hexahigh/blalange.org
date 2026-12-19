@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest'
-import version from '$lib/json/version.json'
+import version from '#lib/json/version.json'
 
 test('no version overlap', async () => {
     // Get all version numbers

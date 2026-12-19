@@ -1,15 +1,15 @@
 <script lang="ts">
-  import { defaultConfig, config, saveConfig, editKey } from "$lib/js/config";
-  import Metatags from "$lib/components/metatags.svelte";
+  import { defaultConfig, config, saveConfig, editKey } from "#lib/js/config";
+  import Metatags from "#lib/components/metatags.svelte";
   import ThemePreview from "./themePreview.svelte";
   import { page } from "$app/state";
-  import { latestVersion, buildDate, commitDate, commitHash } from "$lib/js/version";
+  import { latestVersion, buildDate, commitDate, commitHash } from "#lib/js/version";
   import hljs from "highlight.js/lib/core";
   import hljsJson from "highlight.js/lib/languages/json";
   import "highlight.js/styles/nord.css";
   import { get } from "svelte/store";
   import { onMount } from "svelte";
-  import { canRefresh, getDirectusInstance, getImageUrl } from "$lib/js/directus";
+  import { canRefresh, getDirectusInstance, getImageUrl } from "#lib/js/directus";
   import { readMe, updateMe, uploadFiles, updateUser } from "@directus/sdk";
   import type { DirectusClient, AuthenticationClient, RestClient } from "@directus/sdk";
 

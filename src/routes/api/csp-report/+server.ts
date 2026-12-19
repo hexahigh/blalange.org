@@ -1,4 +1,4 @@
-import { getDirectusInstance } from "$lib/js/directus";
+import { getDirectusInstance } from "#lib/js/directus";
 import { createItem, staticToken } from "@directus/sdk";
 
 const key = import.meta.env.VITE_DIRECTUS_KEY_REPORT;

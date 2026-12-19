@@ -17,7 +17,7 @@ let lastUrl = typeof window !== "undefined" ? "" : "";
 
 let ip = "";
 let ipFailures = 0;
-let dnt;
+let dnt: boolean | undefined;
 
 export { startAnalyticsMonitoring };
 

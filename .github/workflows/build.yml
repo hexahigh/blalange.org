@@ -80,7 +80,7 @@ jobs:
         run: pnpm i
 
       - name: Replace adapter
-        run: sed -i 's/adapter-cloudflare/adapter-node/g' svelte.config.js
+        run: sed -i 's/adapter-cloudflare/adapter-node/g' vite.config.ts
 
       - name: Build SvelteKit app (node)
         run: bash -lc "set -o pipefail; pnpm run build 2>&1 | tee build.log"

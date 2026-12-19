@@ -1,60 +1,64 @@
 <script>
-  import { page } from "$app/stores";
+  import { page } from "$app/state";
   import { fly } from "svelte/transition";
 
-  let error = $page.error;
-  let status = $page.status;
+  let error = $derived(page.error);
+  let status = $derived(page.status);
 
   console.error(error);
 
-  const statusArray = Array.from(String(status));
-  const spanIds = statusArray.map((_, i) => `span-${i}`);
+  const statusArray = $derived(Array.from(String(status)));
+  const spanIds = $derived(statusArray.map((_, i) => `span-${i}`));
 
-  let errorHeader = "Something went wrong";
-  let errorText = "An unexpected error occurred. Please try again later.";
+  let errorHeader = $derived.by(() => {
+    switch (status) {
+      case 401:
+        return "Du er ikke innlogget";
+      case 403:
+        return "Du har ikke tilgang";
+      case 404:
+        return "Siden ble ikke funnet";
+      case 406:
+        return "Ikke akseptert";
+      case 410:
+        return "Borte for godt";
+      case 418:
+        return "Jeg er en tekopp";
+      case 429:
+        return "Woah, ro deg ned!";
+      case 451:
+        return "Utilgjengelig av juridiske årsaker";
+      case 500:
+        return "Intern serverfeil";
+      default:
+        return "uhhhh...";
+    }
+  });
 
-  switch (status) {
-    case 401:
-      errorHeader = "Du er ikke innlogget";
-      errorText = "Du må logge inn for å få tilgang til denne siden.";
-      break;
-    case 403:
-      errorHeader = "Du har ikke tilgang";
-      errorText = "Du har ikke tilgang til denne siden.";
-      break;
-    case 404:
-      errorHeader = "Siden ble ikke funnet";
-      errorText = "Siden du leter etter finnes tydeligvis ikke.";
-      break;
-    case 406:
-      errorHeader = "Ikke akseptert";
-      errorText = "Det her er helt uakseptabelt! Vi kunne ikke returnere det nettleseren din ba om.";
-      break;
-    case 410:
-      errorHeader = "Borte for godt";
-      errorText = "Siden du leter etter har blitt fjernet permanent.";
-      break;
-    case 418:
-      errorHeader = "Jeg er en tekopp";
-      errorText = "Jeg er en tekopp, ikke en kaffekopp! ☕️";
-      break;
-    case 429:
-      errorHeader = "Woah, ro deg ned!";
-      errorText = "Du har sendt for mange forespørsler på kort tid. Vennligst prøv igjen senere.";
-      break;
-    case 451:
-      errorHeader = "Utilgjengelig av juridiske årsaker";
-      errorText = "Siden du leter etter er utilgjengelig av juridiske årsaker.";
-      break;
-    case 500:
-      errorHeader = "Intern serverfeil";
-      errorText = "Noe gikk galt på vår side. Vennligst prøv igjen senere.";
-      break;
-    default:
-        errorHeader = "uhhhh...";
-        errorText = "Feilen du støttet på er såpass uvanlig at vi ikke har en egen feilmelding for den. Prøv igjen senere?";
-      break;
-  }
+  let errorText = $derived.by(() => {
+    switch (status) {
+      case 401:
+        return "Du må logge inn for å få tilgang til denne siden.";
+      case 403:
+        return "Du har ikke tilgang til denne siden.";
+      case 404:
+        return "Siden du leter etter finnes tydeligvis ikke.";
+      case 406:
+        return "Det her er helt uakseptabelt! Vi kunne ikke returnere det nettleseren din ba om.";
+      case 410:
+        return "Siden du leter etter har blitt fjernet permanent.";
+      case 418:
+        return "Jeg er en tekopp, ikke en kaffekopp! ☕️";
+      case 429:
+        return "Du har sendt for mange forespørsler på kort tid. Vennligst prøv igjen senere.";
+      case 451:
+        return "Siden du leter etter er utilgjengelig av juridiske årsaker.";
+      case 500:
+        return "Noe gikk galt på vår side. Vennligst prøv igjen senere.";
+      default:
+        return "Feilen du støttet på er såpass uvanlig at vi ikke har en egen feilmelding for den. Prøv igjen senere?";
+    }
+  });
 </script>
 
 <div class="relative w-full min-h-screen flex justify-center flex-col">

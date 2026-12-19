@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest'
-import { formatNames } from "$root/src/lib/js/util/text";
+import { formatNames } from "#lib/js/util/text";
 
 test('proper name formatting', () => {
   expect(formatNames(['Alice', 'Bob', 'Charlie'])).toBe('Alice, Bob & Charlie');

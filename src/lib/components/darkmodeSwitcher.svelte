@@ -25,7 +25,7 @@
   };
 
   import { onMount } from "svelte";
-  import { isDarkmode } from "$lib/stores/theme";
+  import { isDarkmode } from "#lib/stores/theme";
 
   const updateTheme = () => {
     isDarkmode.set(document.documentElement.classList.contains("dark"));

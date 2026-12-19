@@ -65,12 +65,12 @@ test("All footer links are 200", async ({ page }) => {
 
 test("Sitemap is 200", async ({ page }) => {
   const response = await page.goto("/sitemap.xml");
-  expect(response.status()).toBe(200);
+  expect(response?.status()).toBe(200);
 });
 
 test("Rss is 200", async ({ page }) => {
   const response = await page.goto("/articles.rss");
-  expect(response.status()).toBe(200);
+  expect(response?.status()).toBe(200);
 });
 
 test("All sitemap links are 200", async ({ request }, testInfo) => {

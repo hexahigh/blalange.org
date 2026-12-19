@@ -1,7 +1,7 @@
 import { config, loadConfig, saveConfig, resetToDefaults } from "./config";
 import * as Tone from "tone/build/esm/index";
 import { get } from "svelte/store";
-import dont_touch from "$lib/audio/dont-touch.wav";
+import dont_touch from "#lib/audio/dont-touch.wav";
 
 function play() {
   if (typeof window == "undefined") return;
@@ -62,7 +62,7 @@ function enableDevMode() {
 function registerCommands() {
   // Register commands by assigning their execute function to the window object
   commands.forEach((command) => {
-    window[command.name] = command.execute;
+    (window as unknown as Record<string, unknown>)[command.name] = command.execute;
   });
 }
 
@@ -138,7 +138,7 @@ let commands = [
     name: "dev_conf_edit",
     description: "Edit config",
     usage: "dev_conf_edit(key, value)",
-    execute: (key, value) => {
+    execute: (key: string, value: unknown) => {
       config.update((currentConfig) => {
         const updatedConfig = { ...currentConfig, [key]: value };
         return updatedConfig;

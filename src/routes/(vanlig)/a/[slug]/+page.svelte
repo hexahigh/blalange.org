@@ -1,12 +1,12 @@
 <script lang="ts">
-  import Metatags from "$lib/components/metatags.svelte";
-  import Comments from "$lib/components/comments.svelte";
+  import Metatags from "#lib/components/metatags.svelte";
+  import Comments from "#lib/components/comments.svelte";
   import ArticleRenderer from "./renderer.svelte";
   import "iconify-icon";
   import "katex/dist/katex.min.css";
   import "highlight.js/styles/obsidian.css";
-  import "$lib/css/md-article.css";
-  import { getImageUrl } from "$root/src/lib/js/directus";
+  import "#lib/css/md-article.css";
+  import { getImageUrl } from "#lib/js/directus";
 
   import type { DataType, ArticleLoaded } from "./types";
 

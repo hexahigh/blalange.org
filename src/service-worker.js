@@ -5,7 +5,10 @@ import { CacheFirst, NetworkFirst, StaleWhileRevalidate } from "workbox-strategi
 import { CacheableResponsePlugin } from "workbox-cacheable-response";
 import { ExpirationPlugin } from "workbox-expiration";
 
-import { build, files, prerendered, version } from "$service-worker";
+import { self } from "$app/service-worker";
+import { version } from "$app/env";
+import { immutable, assets, prerendered } from "$app/manifest";
+import { resolve } from "$app/paths";
 
 skipWaiting();
 clientsClaim();
@@ -35,7 +38,11 @@ const shouldExclude = (url) => {
   return excludes.some((pattern) => pattern.test(url)) && !includes.some((pattern) => pattern.test(url));
 };
 
-const precache_list = [...build, ...files, ...prerendered]
+const precache_list = [
+  ...immutable.map(({ path }) => resolve(path)),
+  ...assets.map(({ path }) => resolve(path)),
+  ...prerendered.map(({ path }) => resolve(path)),
+]
   .filter((s) => !shouldExclude(s)) // Exclude URLs based on the patterns
   .map((s) => ({
     url: s,

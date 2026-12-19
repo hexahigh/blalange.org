@@ -1,11 +1,9 @@
-import * as sitemap from 'super-sitemap';
-import { config, defaultConfig } from "$lib/js/config";
-import { getDirectusInstanceRest } from '$lib/js/directus';
+import * as sitemap from 'super-sitemap/sveltekit';
+import { getDirectusInstanceRest } from '#lib/js/directus';
 import { readItems } from '@directus/sdk';
+import type { RequestHandler } from './$types';
 
 const client = getDirectusInstanceRest(null);
-
-const site = "https://blalange.org";
 
 const articles = async () => {
   try {
@@ -23,11 +21,11 @@ const articles = async () => {
 };
 
 
-export const GET = async ({ url }) => {
+export const GET: RequestHandler = async ({ url }) => {
   return await sitemap.response({
     origin: url.origin,
     excludeRoutePatterns: [
-      '/redirect/*',
+      /^\/redirect/,
     ],
     paramValues: {
       '/a/[slug]': await articles(),

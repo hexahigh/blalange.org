@@ -1,17 +1,17 @@
 <script lang="ts">
   //TODO: Fix thumb types
   /*@ts-ignore*/
-  import frontImage from "$lib/img/misc/DSC05731.jpg?enhanced&w=5472;2560;1920;640";
+  import frontImage from "#lib/img/misc/DSC05731.jpg?enhanced&w=5472;2560;1920;640";
   /*@ts-ignore*/
-  import creativityImage from "$lib/img/misc/DSC05954.jpg?enhanced&w=5472;2560;1920;640";
+  import creativityImage from "#lib/img/misc/DSC05954.jpg?enhanced&w=5472;2560;1920;640";
   /*@ts-ignore*/
-  import videoThumb from "$lib/img/misc/playback.jpg?enhanced&w=1280;640";
+  import videoThumb from "#lib/img/misc/playback.jpg?enhanced&w=1280;640";
   /*@ts-ignore*/
-  import codeThumb from "$lib/img/misc/programmering.png?enhanced&w=2560;1920;640";
+  import codeThumb from "#lib/img/misc/programmering.png?enhanced&w=2560;1920;640";
   /*@ts-ignore*/
-  import designThumb from "$lib/img/misc/vektor.png?enhanced&w=2560;1920;640";
+  import designThumb from "#lib/img/misc/vektor.png?enhanced&w=2560;1920;640";
   /*@ts-ignore*/
-  import musicThumb from "$lib/img/misc/DSC05935.png?enhanced&w=3080;2560;1920;640";
+  import musicThumb from "#lib/img/misc/DSC05935.png?enhanced&w=3080;2560;1920;640";
 
   import { MetaTags } from "svelte-meta-tags";
   import { onMount, onDestroy } from "svelte";

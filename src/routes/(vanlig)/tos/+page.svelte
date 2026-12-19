@@ -1,6 +1,6 @@
 <script lang="ts">
-  import Metatags from "$lib/components/metatags.svelte";
-  import "$lib/css/md.css";
+  import Metatags from "#lib/components/metatags.svelte";
+  import "#lib/css/md.css";
   export let data;
 </script>
 

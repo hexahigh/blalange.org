@@ -1,4 +1,4 @@
-@reference "$root/src/app.css";
+@reference "../../app.css";
 @import "highlight.js/styles/obsidian.css";
 
 .md-text {

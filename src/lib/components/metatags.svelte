@@ -9,8 +9,8 @@
 
 <script lang="ts">
   import { MetaTags } from "svelte-meta-tags";
-  import logo from "$lib/img/favicon.svg?url";
-  import logoPng from "$lib/img/favicon.png?url";
+  import logo from "#lib/img/favicon.svg?url";
+  import logoPng from "#lib/img/favicon.png?url";
 
   interface OpenGraphImage {
     url: string;

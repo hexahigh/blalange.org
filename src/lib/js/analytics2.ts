@@ -2,11 +2,10 @@ import { getSessionId, getPersistentId } from "./session";
 import { config } from "./config";
 import { getDirectusInstance } from "./directus";
 import { createItem } from "@directus/sdk";
-import { afterNavigate, beforeNavigate } from "$app/navigation";
-import { page as pageStore } from "$app/stores";
+import { afterNavigate } from "$app/navigation";
+import { page } from "$app/state";
 import { latestVersion } from "./version";
-import type { Page } from "@sveltejs/kit";
-import { fingerprint, botd } from "$lib/stores/info";
+import { fingerprint, botd } from "#lib/stores/info";
 import { get } from "svelte/store";
 import type { GetResult } from "@fingerprintjs/fingerprintjs";
 import { getPostgresTimestamp, getPostgresTimestamptz } from "./util/time";
@@ -22,8 +21,6 @@ config.subscribe((value) => {
   enabled = value.analyticsEnabled;
   devMode = value.devMode;
 });
-
-let page: Page<Record<string, string>, string | null>;
 
 let ip = "";
 let ipFailures = 0;
@@ -156,9 +153,12 @@ async function addOnClickListener() {
 }
 
 async function getBotd(components: boolean) {
-  let obj = {
-    bot: get(botd).detect().bot,
-    ...get(botd),
+  const detector = get(botd);
+  if (!detector) return null;
+
+  const obj: Record<string, unknown> = {
+    bot: detector.detect().bot,
+    ...detector,
   };
   if (!components) {
     delete obj.components;
@@ -166,9 +166,12 @@ async function getBotd(components: boolean) {
   return obj;
 }
 
-async function getFingerprint(components: boolean): Promise<GetResult> {
-  let obj = {
-    ...(await get(fingerprint).get()),
+async function getFingerprint(components: boolean): Promise<Partial<GetResult>> {
+  const agent = get(fingerprint);
+  if (!agent) return {};
+
+  const obj: Partial<GetResult> = {
+    ...(await agent.get()),
   };
   if (!components) {
     delete obj.components;
@@ -178,10 +181,6 @@ async function getFingerprint(components: boolean): Promise<GetResult> {
 
 async function init() {
   if (typeof window === "undefined") return; // Exit if not in a browser environment
-
-  pageStore.subscribe((value) => {
-    page = value;
-  });
 
   addOnClickListener();
 
