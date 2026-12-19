@@ -1,6 +1,5 @@
 <script lang="ts">
   import Metatags from "#lib/components/metatags.svelte";
-  import Comments from "#lib/components/comments.svelte";
   import ArticleRenderer from "./renderer.svelte";
   import "iconify-icon";
   import "katex/dist/katex.min.css";
@@ -81,7 +80,6 @@
       <div id="articleText" class="max-w-full md-text m-9">
         <ArticleRenderer article={data.article} />
       </div>
-      <Comments id={artId} />
     </div>
   </div>
 </div>

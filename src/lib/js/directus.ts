@@ -1,115 +1,20 @@
-import { createDirectus, rest, authentication, realtime, readMe } from "@directus/sdk";
-import type {
-  AuthenticationClient,
-  AuthenticationData,
-  AuthenticationStorage,
-  ClientOptions,
-  DirectusClient,
-  FetchInterface,
-  RestClient,
-} from "@directus/sdk";
-import { defaultConfig, config } from "./config";
+import { createDirectus, rest } from "@directus/sdk";
+import type { ClientOptions, DirectusClient, FetchInterface, RestClient } from "@directus/sdk";
+import { defaultConfig } from "./config";
 import type { SchemaFiles } from "./types/directus-all";
-
-class LocalStorage implements AuthenticationStorage {
-  get() {
-    if (typeof window === "undefined") return null;
-    const data = localStorage.getItem("directus-data");
-    return data ? JSON.parse(data) : null;
-  }
-  set(data: AuthenticationData | null) {
-    if (typeof window === "undefined") return;
-    localStorage.setItem("directus-data", JSON.stringify(data));
-  }
-}
-
-const storage = new LocalStorage();
-
-/**
- * Returns a Directus instance that uses the default config and endpoint.
- * The returned instance contains the authentication and rest plugins.
- *
- * @param {Function} fetch - The fetch function to use for network requests.
- * @return {Object} The Directus instance.
- */
-function getDirectusInstance(
-  fetch?: FetchInterface | null
-): DirectusClient<any> & AuthenticationClient<any> & RestClient<any> {
-  const options: ClientOptions = fetch ? { globals: { fetch } } : {};
-  const directus = createDirectus<any>(defaultConfig.directusEndpoint, options)
-    .with(authentication("json", { storage }))
-    .with(rest());
-  return directus;
-}
-
-/**
- * Returns a Directus instance that uses the default config and endpoint.
- * The returned instance contains the authentication plugin.
- *
- * @param {Function} fetch - The fetch function to use for network requests.
- * @return {Object} The Directus instance.
- */
-function getDirectusInstanceAuth(
-  fetch?: FetchInterface | null
-): DirectusClient<any> & AuthenticationClient<any> {
-  const options: ClientOptions = fetch ? { globals: { fetch } } : {};
-  const directus = createDirectus<any>(defaultConfig.directusEndpoint, options).with(
-    authentication("json", { storage })
-  );
-  return directus;
-}
 
 /**
  * Returns a Directus instance that uses the default config and endpoint.
  * The returned instance contains the rest plugin.
- * Note that this instance can only access public data as it lacks the authentication plugin.
+ * Note that this instance can only access public data.
  *
  * @param {Function} fetch - The fetch function to use for network requests.
  * @return {Object} The Directus instance.
  */
-function getDirectusInstanceRest(
-  fetch?: FetchInterface | null
-): DirectusClient<any> & RestClient<any> {
+function getDirectusInstance(fetch?: FetchInterface | null): DirectusClient<any> & RestClient<any> {
   const options: ClientOptions = fetch ? { globals: { fetch } } : {};
   const directus = createDirectus<any>(defaultConfig.directusEndpoint, options).with(rest());
   return directus;
-}
-
-function isLoggedIn() {
-  const data = storage.get();
-
-  if (!data || !data.access_token || !data.expires_at) {
-    return false;
-  }
-
-  if (data.access_token && data.expires_at > Date.now()) {
-    return true;
-  }
-
-  return false;
-}
-
-// Assumes that the refresh token is valid
-function canRefresh() {
-  const data = storage.get();
-  if (!data || !data.refresh_token) {
-    return false;
-  }
-  return true;
-}
-
-function currentUser() {
-  const client = getDirectusInstance(null);
-
-  return client.request(readMe());
-}
-
-function refreshToken() {
-  const client = getDirectusInstance(null);
-  if (storage.get()?.refresh_token) {
-    return client.refresh();
-  }
-  return null;
 }
 
 type Enumerate<N extends number, Acc extends number[] = []> = Acc["length"] extends N
@@ -186,15 +91,4 @@ function generateSrcset(
     .join(", ");
 }
 
-export {
-  getDirectusInstance,
-  getDirectusInstanceRest,
-  getDirectusInstanceAuth,
-  getImageUrl,
-  generateSrcset,
-  isLoggedIn,
-  currentUser,
-  refreshToken,
-  canRefresh,
-  storage,
-};
+export { getDirectusInstance, getImageUrl, generateSrcset };

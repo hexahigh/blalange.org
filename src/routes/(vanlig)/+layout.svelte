@@ -4,7 +4,6 @@
   import { onMount } from 'svelte';
   import Footer from "#lib/components/footer.svelte";
   import Nav from "#lib/components/nav.svelte";
-  import Support from "#lib/components/3cxWidget.svelte";
   /**
    * @typedef {Object} Props
    * @property {import('svelte').Snippet} [children]
@@ -29,6 +28,5 @@
   <main class="grow bg-base-100 text-base-content">
     {@render children?.()}
   </main>
-  <!-- <Support /> -->
   <Footer />
 </div>

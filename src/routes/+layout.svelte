@@ -11,7 +11,6 @@
   import { initEgg } from "#lib/js/egg.js";
   import { init as initEruda } from "#lib/js/eruda";
   import { addAPIProvider, loadIcons } from "iconify-icon";
-  import { refreshToken } from "#lib/js/directus";
   import FingerprintJS from "@fingerprintjs/fingerprintjs";
   import { load as loadBotD } from "@fingerprintjs/botd";
   import { fingerprint as fingerprintStore, botd as botdStore } from "#lib/stores/info";
@@ -38,8 +37,6 @@
     initializeDev(); // Initialize the dev mode
     checkForDevMode(); // Checks if dev mode is enabled in the config
     initEruda();
-    // We call refreshToken() at startup, this way directus will automatically refresh the token if needed
-    refreshToken();
 
     config.subscribe((value) => {});
 
@@ -111,8 +108,6 @@
 <Pre
   links={[
     { url: "https://db.blalange.org", type: "preconnect" },
-    { url: "https://downloads-global.3cx.com", type: "preconnect" },
-    { url: "https://1468.3cx.cloud", type: "preconnect" },
     { url: "https://api.iconify.design", type: "preconnect" },
     { url: "https://api.simplesvg.com", type: "dns-prefetch" },
     { url: "https://api.unisvg.com", type: "dns-prefetch" },

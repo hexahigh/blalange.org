@@ -1,75 +1,8 @@
 <script>
-  import { onMount, onDestroy } from "svelte";
-  import { Dropdown, DropdownItem, DropdownHeader, Avatar } from "flowbite-svelte";
   import { page } from "$app/state";
-  import { config, defaultConfig, editKey } from "#lib/js/config.ts";
-  import { toRedirect } from "#lib/js/redirect";
-  import "iconify-icon";
   import logo from "#lib/img/logo_no-bg.svg";
-  import { canRefresh, getDirectusInstance, getImageUrl, isLoggedIn } from "#lib/js/directus";
-  import { readMe } from "@directus/sdk";
   import { twMerge } from "tailwind-merge";
   let { class: classString } = $props();
-
-  let logoAlwaysSpins = $state(false);
-
-  let client;
-
-  // Subscribe to the config store
-  const unsubscribe = config.subscribe((value) => {
-    logoAlwaysSpins = value.logoAlwaysSpins;
-  });
-
-  // Remember to unsubscribe when the component is destroyed to avoid memory leaks
-  onDestroy(() => {
-    unsubscribe();
-  });
-
-  let userStuff = $state({
-    profilePicture: "",
-    name: "",
-    email: "",
-  });
-  let userRecord;
-
-  async function getStuff() {
-    if (!client || !canRefresh()) return;
-
-    let userRecordFetchSuccess = false;
-    let tries = 0;
-    while (!userRecordFetchSuccess && tries <= 5) {
-      try {
-        userRecord = await client.request(readMe());
-        userRecordFetchSuccess = true;
-      } catch (e) {
-        tries++;
-        await new Promise((resolve) => setTimeout(resolve, 200)); // Wait 200ms before trying again
-      }
-    }
-
-    userStuff = {
-      profilePicture: getImageUrl(userRecord.avatar, { width: 256 }),
-      name: userRecord.first_name + " " + userRecord.last_name,
-      email: userRecord.email,
-    };
-  }
-
-  async function logout() {
-    if (typeof window === "undefined") return;
-    await client.logout();
-    // Refresh the page
-    window.location.reload();
-  }
-
-  let collapse;
-  let collapseProfile;
-  let visibleProfile = false;
-  let visible = $state(false);
-
-  onMount(async () => {
-    client = getDirectusInstance();
-    await getStuff();
-  });
 
   let path = $derived(page.url.pathname);
 
@@ -100,29 +33,7 @@
           {/each}
         </div>
       </div>
-      <!-- User Account Right -->
-      <div class="flex items-center">
-        <Avatar
-          id="acs"
-          src={isLoggedIn() && userStuff.profilePicture
-            ? userStuff.profilePicture
-            : "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='gray'><circle cx='12' cy='8' r='4'/><path d='M4 20c0-4 8-4 8-4s8 0 8 4'/></svg>"}
-        />
-        <Dropdown class="list-none" triggeredBy="#acs">
-          {#if isLoggedIn()}
-            <DropdownHeader>
-              <span class="block text-sm text-gray-900 dark:text-white">{userStuff.name}</span>
-              <span class="block truncate text-sm font-medium">{userStuff.email}</span>
-            </DropdownHeader>
-            <DropdownItem href="/settings">Innstillinger</DropdownItem>
-            <DropdownItem on:click={logout}>Logg ut</DropdownItem>
-          {:else}
-            <DropdownItem href="/settings">Innstillinger</DropdownItem>
-            <DropdownItem href="/login">Logg in</DropdownItem>
-            <DropdownItem href="/signup">Opprett konto</DropdownItem>
-          {/if}
-        </Dropdown>
-      </div>
+      <div class="w-14 shrink-0" aria-hidden="true"></div>
     </div>
   </div>
 </nav>

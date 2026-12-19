@@ -1,9 +1,9 @@
 import * as sitemap from 'super-sitemap/sveltekit';
-import { getDirectusInstanceRest } from '#lib/js/directus';
+import { getDirectusInstance } from '#lib/js/directus';
 import { readItems } from '@directus/sdk';
 import type { RequestHandler } from './$types';
 
-const client = getDirectusInstanceRest(null);
+const client = getDirectusInstance(null);
 
 const articles = async () => {
   try {

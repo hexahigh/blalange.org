@@ -5,7 +5,6 @@ interface Config {
   erudaEnabled: boolean;
   dbEndpoint: string;
   directusEndpoint: string;
-  directeusWebsocketEndpoint: string;
   analyticsEnabled: boolean;
   logoAlwaysSpins: boolean;
   primaryDomain: string;
@@ -34,7 +33,6 @@ export const defaultConfig: Config = {
   erudaEnabled: false,
   dbEndpoint: "https://db.080609.xyz",
   directusEndpoint: "https://db.blalange.org",
-  directeusWebsocketEndpoint: "wss://db.blalange.org",
   analyticsEnabled: true,
   logoAlwaysSpins: false,
   primaryDomain: "blalange.org",
